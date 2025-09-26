@@ -9,13 +9,16 @@ const app=express();
 const __dirname=path.resolve();
 app.use("/api/auth",authroute)
 app.use("/api/message",messageroute)
+// app.get("/",(req,res)=>{
+//     res.send("Helllo")
+// })
 
-if(process.env.NODE_ENV==='production'){
-    app.use(express.static(path.join(__dirname,"..Frontend/dist")))
-    app.get("*",(req,res)=>{
-        res.sendFile(path.join(__dirname,"..Frontend/dist/index.html"))
+// if(process.env.NODE_ENV==='production'){
+    app.use(express.static(path.join(__dirname,"../Frontend/dist")))
+    app.get("*",(_,res)=>{
+        res.sendFile(path.join(__dirname,"../Frontend/dist/index.html"))
     })
-}
+// }
 app.listen(PORT,()=>{
     console.log(`http://localhost:${PORT}`);
 })
